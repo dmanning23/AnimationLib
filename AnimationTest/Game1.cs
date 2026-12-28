@@ -177,8 +177,9 @@ namespace AnimationTest
             {
                 //LoadMai(Content);
                 //LoadMaiJson(Content);
-                LoadGrimoireGoblin(Content);
+                //LoadGrimoireGoblin(Content);
                 //LoadDan(Content);
+                LoadMegaMan(Content);
             }
             catch (Exception ex)
             {
@@ -500,6 +501,18 @@ namespace AnimationTest
             var garment = new Garment(garmentFile, Animations.Skeleton, Renderer, content, true);
             garment.AddToSkeleton();
             Garments.Add(garment);
+        }
+
+        public void LoadMegaMan(ContentManager content)
+        {
+            ModelFile = new Filename();
+            Filename animation = new Filename();
+
+            ModelFile.SetRelFilename(@"MegaMan\MegaManModel.xml");
+            animation.SetRelFilename(@"MegaMan\MegaManAnimations.xml");
+
+            Animations.ReadSkeletonXml(ModelFile, Renderer, content);
+            Animations.ReadAnimationXml(animation, content);
         }
 
         /// <summary>

@@ -1,0 +1,744 @@
+<?xml version="1.0"?>
+<stateContainer>
+	<states>
+		<state name="GroundStunned">
+			<actions>
+				<TemplateAction Filename="Actions/GroundStunned.xml" />
+			</actions>
+		</state>
+		<state name="GroundTurningAround">
+			<actions>
+				<TemplateAction Filename="Actions/GroundTurningAround.xml" />
+			</actions>
+		</state>
+		<state name="GroundQuick">
+			<actions>
+				<PlayAnimation Animation="flick" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-300 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.07" BoneName="Left Hand Nekkid" Damage="0.1" TimeDelta="0.06">
+					<Direction Velocity="150 -150" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.25" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundQuickUp">
+			<actions>
+				<PlayAnimation Animation="flickup" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-300 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.045" BoneName="Left Hand Nekkid" Damage="0.2" TimeDelta="0.1">
+					<Direction Velocity="75 -450" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<AddVelocity Time="0.05">
+					<Direction Velocity="100 0" DirectionType="Absolute" />
+				</AddVelocity>
+				<SendStateMessage Time="0.3" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundQuickDown">
+			<actions>
+				<PlayAnimation Animation="flickdown" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-400 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<AddVelocity Time="0.05">
+					<Direction Velocity="500 200" DirectionType="Absolute" />
+				</AddVelocity>
+				<CreateAttack Time="0.08" BoneName="Left Foot Nekkid" Damage="0.12" TimeDelta="0.1">
+					<Direction Velocity="140 350" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.34" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundQuickForward">
+			<actions>
+				<PlayAnimation Animation="flickforward" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-300 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<AddVelocity Time="0.05">
+					<Direction Velocity="600 0" DirectionType="Absolute" />
+				</AddVelocity>
+				<CreateAttack Time="0.07" BoneName="Right Hand Nekkid" Damage="0.1" TimeDelta="0.1">
+					<Direction Velocity="320 -100" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<ConstantDecceleration Time="0.2" MinYVelocity="2300">
+					<Direction Velocity="-2000 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<SendStateMessage Time="0.35" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundQuickBack">
+			<actions>
+				<PlayAnimation Animation="flickback" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-300 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.29" BoneName="Right Hand Nekkid" Damage="0.1" TimeDelta="0.12">
+					<Direction Velocity="150 360" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.5" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundStrong">
+			<actions>
+				<PlayAnimation Animation="strong" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="50 300" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-200 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.15" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.1">
+					<Direction Velocity="100 200" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.25" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.1">
+					<Direction Velocity="100 420" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.65" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundStrongUp">
+			<actions>
+				<PlayAnimation Animation="strong up" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="850 0" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-700 1000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.25" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.12">
+					<Direction Velocity="75 -450" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.43" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.15">
+					<Direction Velocity="50 -550" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<AddVelocity Time="0.45">
+					<Direction Velocity="0 -2000" DirectionType="Absolute" />
+				</AddVelocity>
+				<CreateAttack Time="0.7" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.15">
+					<Direction Velocity="150 -500" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="1" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundStrongDown">
+			<actions>
+				<PlayAnimation Animation="strong down" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="350 -750" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-100 1000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<AddVelocity Time="0.28">
+					<Direction Velocity="100 750" DirectionType="Absolute" />
+				</AddVelocity>
+				<CreateAttack Time="0.3" BoneName="Left Foot Nekkid" Damage="0.14" TimeDelta="0.15">
+					<Direction Velocity="70 250" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.6" BoneName="Right Foot Nekkid" Damage="0.14" TimeDelta="0.15">
+					<Direction Velocity="150 400" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.85" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundStrongForward">
+			<actions>
+				<PlayAnimation Animation="strong forward" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="550 -650" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-200 1000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.25" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.1">
+					<Direction Velocity="170 -100" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<AddVelocity Time="0.3">
+					<Direction Velocity="0 500" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantDecceleration Time="0.4" MinYVelocity="2300">
+					<Direction Velocity="-700 1000" DirectionType="Absolute" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.4" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.2">
+					<Direction Velocity="350 -150" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.73" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundStrongBack">
+			<actions>
+				<PlayAnimation Animation="strong back" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="800 -500" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-100 1000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.22" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.08">
+					<Direction Velocity="-230 -150" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.4" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.15">
+					<Direction Velocity="230 -150" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.7" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.15">
+					<Direction Velocity="400 -200" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="1" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundSpecial">
+			<actions>
+				<PlayAnimation Animation="fireball" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-300 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<Projectile Time="0.4" Filename="Dan/Projectiles/Data.xml" StartOffset="300 -250" Scale="1">
+					<Direction Velocity="1600 0" DirectionType="Relative" />
+				</Projectile>
+				<SendStateMessage Time="0.75" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundSpecialUp">
+			<actions>
+				<PlayAnimation Animation="high fireball" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-300 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<Projectile Time="0.35" Filename="Dan/Projectiles/Data.xml" StartOffset="0 -400" Scale="1">
+					<Direction Velocity="1800 0" DirectionType="Relative" />
+				</Projectile>
+				<SendStateMessage Time="1" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundSpecialDown">
+			<actions>
+				<PlayAnimation Animation="low fireball" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-300 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<Projectile Time="0.3" Filename="Dan/Projectiles/Data.xml" StartOffset="300 50" Scale="1">
+					<Direction Velocity="1800 0" DirectionType="Absolute" />
+				</Projectile>
+				<SendStateMessage Time="0.65" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundSpecialForward">
+			<actions>
+				<PlayAnimation Animation="fireball" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-300 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<Projectile Time="0.4" Filename="Dan/Projectiles/Data.xml" StartOffset="300 -220" Scale="1">
+					<Direction Velocity="2200 0" DirectionType="Absolute" />
+				</Projectile>
+				<SendStateMessage Time="0.9" Message="Done" />
+			</actions>
+		</state>
+		<state name="GroundSpecialBack">
+			<actions>
+				<PlayAnimation Animation="back fireball" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="2300">
+					<Direction Velocity="-300 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<Projectile Time="0.3" Filename="Dan/Projectiles/DataBack.xml" StartOffset="-220 -220" Scale="1">
+					<Direction Velocity="-1400 -1000" DirectionType="Relative" />
+				</Projectile>
+				<SendStateMessage Time="0.9" Message="Done" />
+			</actions>
+		</state>
+		<state name="RollForward">
+			<actions>
+				<PlayAnimation Animation="evade" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="800 0" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantDecceleration MinYVelocity="3000">
+					<Direction Velocity="0 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<Evade TimeDelta="0.62" />
+				<Trail TimeDelta="0.6" LifeDelta="0.4" SpawnDelta="0.1" Color="255 255 255 150" />
+				<AddVelocity Time="0.05">
+					<Direction Velocity="1200 -550" DirectionType="Absolute" />
+				</AddVelocity>
+				<SetVelocity Time="0.58">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</SetVelocity>
+				<SendStateMessage Time="0.62" Message="Done" />
+			</actions>
+		</state>
+		<state name="Standing">
+			<actions>
+				<TemplateAction Filename="Actions/Standing.xml" />
+			</actions>
+		</state>
+		<state name="Walking">
+			<actions>
+				<TemplateAction Filename="Actions/Walking.xml" />
+			</actions>
+		</state>
+		<state name="Blocking">
+			<actions>
+				<TemplateAction Filename="Actions/Blocking.xml" />
+			</actions>
+		</state>
+		<state name="Sliding">
+			<actions>
+				<TemplateAction Filename="Actions/Sliding.xml" />
+			</actions>
+		</state>
+		<state name="Jumping">
+			<actions>
+				<TemplateAction Filename="Actions/Jumping.xml" />
+			</actions>
+		</state>
+		<state name="RollBack">
+			<actions>
+				<PlayAnimation Animation="evade back" Playback="Forwards" />
+				<ConstantDecceleration MinYVelocity="3000">
+					<Direction Velocity="0 14000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<Evade TimeDelta="0.62" />
+				<Trail TimeDelta="0.6" LifeDelta="0.4" SpawnDelta="0.1" Color="255 255 255 150" />
+				<AddVelocity Time="0.05">
+					<Direction Velocity="-1400 -400" DirectionType="Absolute" />
+				</AddVelocity>
+				<SetVelocity Time="0.58">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</SetVelocity>
+				<SendStateMessage Time="0.62" Message="Done" />
+			</actions>
+		</state>
+		<state name="Dying">
+			<actions>
+				<TemplateAction Filename="Actions/Dying.xml" />
+			</actions>
+		</state>
+		<state name="Dead">
+			<actions>
+				<TemplateAction Filename="Actions/Dead.xml" />
+			</actions>
+		</state>
+		<state name="AirStunned">
+			<actions>
+				<TemplateAction Filename="Actions/AirStunned.xml" />
+			</actions>
+		</state>
+		<state name="AirTurningAround">
+			<actions>
+				<TemplateAction Filename="Actions/AirTurningAround.xml" />
+			</actions>
+		</state>
+		<state name="AirQuick">
+			<actions>
+				<PlayAnimation Animation="flick" Playback="Forwards" />
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.07" BoneName="Left Hand Nekkid" Damage="0.1" TimeDelta="0.06">
+					<Direction Velocity="150 -150" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<ConstantAcceleration Time="0.1" MaxVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<SendStateMessage Time="0.25" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirQuickUp">
+			<actions>
+				<PlayAnimation Animation="flickup" Playback="Forwards" />
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.045" BoneName="Left Hand Nekkid" Damage="0.2" TimeDelta="0.1">
+					<Direction Velocity="75 -450" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<AddVelocity Time="0.05">
+					<Direction Velocity="0 -400" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantAcceleration Time="0.1" MaxVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<SendStateMessage Time="0.3" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirQuickDown">
+			<actions>
+				<PlayAnimation Animation="flickdown" Playback="Forwards" />
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<AddVelocity Time="0.05">
+					<Direction Velocity="0 200" DirectionType="Absolute" />
+				</AddVelocity>
+				<CreateAttack Time="0.08" BoneName="Left Foot Nekkid" Damage="0.12" TimeDelta="0.1">
+					<Direction Velocity="140 350" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<ConstantAcceleration Time="0.1" MaxVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<SendStateMessage Time="0.34" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirQuickForward">
+			<actions>
+				<PlayAnimation Animation="flickforward" Playback="Forwards" />
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<AddVelocity Time="0.05">
+					<Direction Velocity="400 0" DirectionType="Absolute" />
+				</AddVelocity>
+				<CreateAttack Time="0.07" BoneName="Right Hand Nekkid" Damage="0.1" TimeDelta="0.1">
+					<Direction Velocity="320 -100" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<ConstantAcceleration Time="0.1" MaxVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<SendStateMessage Time="0.35" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirQuickBack">
+			<actions>
+				<PlayAnimation Animation="flickback" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="0 150" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<ConstantAcceleration Time="0.1" MaxVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="0">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.29" BoneName="Right Hand Nekkid" Damage="0.1" TimeDelta="0.12">
+					<Direction Velocity="150 360" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.5" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirStrong">
+			<actions>
+				<PlayAnimation Animation="strong" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="50 200" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<AddVelocity Time="0.1">
+					<Direction Velocity="50 300" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantAcceleration Time="0.1" MaxVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.15" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.1">
+					<Direction Velocity="100 200" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.25" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.1">
+					<Direction Velocity="100 420" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.65" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirStrongUp">
+			<actions>
+				<PlayAnimation Animation="strong up" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="450 0" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<ConstantAcceleration Time="0.1" MaxVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.25" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.12">
+					<Direction Velocity="75 -450" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.43" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.15">
+					<Direction Velocity="50 -550" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<AddVelocity Time="0.45">
+					<Direction Velocity="0 -1200" DirectionType="Absolute" />
+				</AddVelocity>
+				<CreateAttack Time="0.7" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.15">
+					<Direction Velocity="150 -500" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="1" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirStrongDown">
+			<actions>
+				<PlayAnimation Animation="strong down" Playback="Forwards" />
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<ConstantAcceleration Time="0.1" MaxVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<AddVelocity Time="0.28">
+					<Direction Velocity="300 700" DirectionType="Absolute" />
+				</AddVelocity>
+				<CreateAttack Time="0.3" BoneName="Left Foot Nekkid" Damage="0.14" TimeDelta="0.15">
+					<Direction Velocity="70 250" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.6" BoneName="Right Foot Nekkid" Damage="0.14" TimeDelta="0.15">
+					<Direction Velocity="150 400" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.85" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirStrongForward">
+			<actions>
+				<PlayAnimation Animation="strong forward" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="500 -100" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<ConstantAcceleration Time="0.1" MaxVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.25" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.1">
+					<Direction Velocity="170 -100" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<AddVelocity Time="0.3">
+					<Direction Velocity="600 -250" DirectionType="Absolute" />
+				</AddVelocity>
+				<CreateAttack Time="0.4" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.2">
+					<Direction Velocity="350 -150" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="0.73" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirStrongBack">
+			<actions>
+				<PlayAnimation Animation="strong back" Playback="Forwards" />
+				<AddVelocity>
+					<Direction Velocity="400 -200" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantAcceleration MaxVelocity="0">
+					<Direction Velocity="500 -5000" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration MinYVelocity="0">
+					<Direction Velocity="-500 5000" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<AddVelocity Time="0.1">
+					<Direction Velocity="1200 -300" DirectionType="Absolute" />
+				</AddVelocity>
+				<ConstantAcceleration Time="0.1" MaxVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Absolute" />
+				</ConstantAcceleration>
+				<ConstantDecceleration Time="0.1" MinYVelocity="1200">
+					<Direction Velocity="0 0" DirectionType="Relative" />
+				</ConstantDecceleration>
+				<CreateAttack Time="0.22" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.08">
+					<Direction Velocity="-230 -150" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.4" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.15">
+					<Direction Velocity="230 -150" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<CreateAttack Time="0.7" BoneName="Right Hand Nekkid" Damage="0.13" TimeDelta="0.15">
+					<Direction Velocity="400 -200" DirectionType="Absolute" />
+					<actions />
+				</CreateAttack>
+				<SendStateMessage Time="1" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirSpecial">
+			<actions>
+				<PlayAnimation Animation="fireball" Playback="Forwards" />
+				<Projectile Time="0.3" Filename="Dan/Projectiles/Data.xml" StartOffset="300 -100" Scale="1">
+					<Direction Velocity="2000 0" DirectionType="Absolute" />
+				</Projectile>
+				<SendStateMessage Time="0.9" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirSpecialUp">
+			<actions>
+				<PlayAnimation Animation="high fireball" Playback="Forwards" />
+				<Projectile Time="0.3" Filename="Dan/Projectiles/Data.xml" StartOffset="0 -350" Scale="1">
+					<Direction Velocity="0 -1500" DirectionType="Relative" />
+				</Projectile>
+				<SendStateMessage Time="0.9" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirSpecialDown">
+			<actions>
+				<PlayAnimation Animation="low fireball" Playback="Forwards" />
+				<Projectile Time="0.35" Filename="Dan/Projectiles/Data.xml" StartOffset="250 150" Scale="1">
+					<Direction Velocity="0 1500" DirectionType="Relative" />
+				</Projectile>
+				<SendStateMessage Time="0.9" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirSpecialForward">
+			<actions>
+				<PlayAnimation Animation="fireball" Playback="Forwards" />
+				<Projectile Time="0.46" Filename="Dan/Projectiles/Data.xml" StartOffset="300 -100" Scale="1">
+					<Direction Velocity="1500 0" DirectionType="Relative" />
+				</Projectile>
+				<SendStateMessage Time="0.9" Message="Done" />
+			</actions>
+		</state>
+		<state name="AirSpecialBack">
+			<actions>
+				<PlayAnimation Animation="back fireball" Playback="Forwards" />
+				<Projectile Time="0.46" Filename="Dan/Projectiles/DataBack.xml" StartOffset="-200 -200" Scale="1">
+					<Direction Velocity="-1300 -950" DirectionType="Relative" />
+				</Projectile>
+				<SendStateMessage Time="0.9" Message="Done" />
+			</actions>
+		</state>
+		<state name="Evade">
+			<actions>
+				<PlayAnimation Animation="air evade" Playback="Forwards" />
+				<Evade TimeDelta="0.6" />
+				<Trail TimeDelta="0.6" LifeDelta="0.4" SpawnDelta="0.1" Color="255 255 255 150" />
+				<SendStateMessage Time="0.6" Message="Done" />
+			</actions>
+		</state>
+		<state name="Falling">
+			<actions>
+				<TemplateAction Filename="Actions/Falling.xml" />
+			</actions>
+		</state>
+		<state name="Float">
+			<actions>
+				<TemplateAction Filename="Actions/Float.xml" />
+			</actions>
+		</state>
+		<state name="Dive">
+			<actions>
+				<TemplateAction Filename="Actions/Dive.xml" />
+			</actions>
+		</state>
+		<state name="Glide">
+			<actions>
+				<TemplateAction Filename="Actions/Glide.xml" />
+			</actions>
+		</state>
+		<state name="Brake">
+			<actions>
+				<TemplateAction Filename="Actions/Brake.xml" />
+			</actions>
+		</state>
+		<state name="FlyUp">
+			<actions>
+				<TemplateAction Filename="Actions/FlyUp.xml" />
+			</actions>
+		</state>
+		<state name="FlyDown">
+			<actions>
+				<TemplateAction Filename="Actions/FlyDown.xml" />
+			</actions>
+		</state>
+		<state name="FlyForward">
+			<actions>
+				<TemplateAction Filename="Actions/FlyForward.xml" />
+			</actions>
+		</state>
+		<state name="FlyBack">
+			<actions>
+				<TemplateAction Filename="Actions/FlyBack.xml" />
+			</actions>
+		</state>
+		<state name="HitGroundState">
+			<actions>
+				<TemplateAction Filename="Actions/HitGroundState.xml" />
+			</actions>
+		</state>
+	</states>
+</stateContainer>

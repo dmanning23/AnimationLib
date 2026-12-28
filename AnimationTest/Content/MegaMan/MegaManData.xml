@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<XnaContent>
+	<model>Dan\DanModel.xml</model>
+	<animations>Dan\DanAnimations.xml</animations>
+	<garments>
+		<garment>Dan\Clothes\Nekkid.xml</garment>
+	</garments>
+	<states>
+        <stateMachine>StateMachine.xml</stateMachine>
+        <stateContainer>Dan\DanStates.xml</stateContainer>
+	</states>
+	<height>650</height>
+	<portrait>Dan\Portrait.png</portrait>
+</XnaContent>
