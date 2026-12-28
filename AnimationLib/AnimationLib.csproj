@@ -26,7 +26,7 @@
     <PackageReference Include="MatrixExtensions" Version="5.*" />
     <PackageReference Include="PrimitiveBuddy" Version="5.*" />
     <PackageReference Include="RandomExtensions.dmanning23" Version="5.*" />
-    <PackageReference Include="RenderBuddy" Version="5.*" />
+    <PackageReference Include="RenderBuddy" Version="5.1.*" />
     <PackageReference Include="ResolutionBuddy" Version="5.*" />
     <PackageReference Include="UndoRedoBuddy" Version="5.*" />
     <PackageReference Include="Vector2Extensions" Version="5.*" />
